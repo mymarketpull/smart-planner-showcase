@@ -17,21 +17,24 @@ Bitrix24 Market card: **TODO** — paste the public Market listing URL when avai
 - **Working hours & break** — free capacity for planning follows your schedule settings
 - **Current-task panel** — mark what you are working on and use the task timer when enabled
 
+## Demo
+
+![Smart Planner: drag a task onto the calendar, then run Smart plan](docs/media/demo.gif)
+
+Full walkthrough (~73 s, no sound): [`docs/media/demo.mp4`](docs/media/demo.mp4) — backlog and empty week → drag two tasks onto slots → select six tasks and run **Smart plan** → Eisenhower matrix → plan / actual report.
+
 ## Screenshots
 
-> **TODO (owner):** add non-sensitive product screenshots under `docs/screenshots/` (synthetic demo data only). Suggested frames: week with slots + backlog; smart-plan proposal; drag from backlog; plan/actual report.
+All captures use a test employee account with neutral demo tasks.
 
-| Placeholder | Intended shot |
-| ----------- | ------------- |
-| ![TODO: week + backlog](docs/screenshots/TODO-week-backlog.svg) | Week calendar with backlog |
-| ![TODO: smart plan](docs/screenshots/TODO-smart-plan.svg) | Smart plan proposal before confirm |
-| ![TODO: drag-and-drop](docs/screenshots/TODO-drag-drop.svg) | Dragging a task onto a slot |
-
-Placeholder image files are SVG stubs so links resolve; replace them with real PNG/JPEG captures.
-
-## Demo video
-
-> **TODO (owner):** add a short walkthrough (link or file). Suggested: install → first drag → smart plan confirm → plan/actual.
+| Screenshot | What it shows |
+| ---------- | ------------- |
+| ![Week + backlog](docs/screenshots/week-backlog.png) | Backlog on the left, empty week 7–13 Dec on the right |
+| ![Drag-and-drop](docs/screenshots/drag-drop.png) | Two tasks dragged from the backlog onto time slots |
+| ![Smart plan dialog](docs/screenshots/smart-plan-dialog.png) | Smart plan: choose period, plan profile and mode |
+| ![Smart plan result](docs/screenshots/smart-plan.png) | The week after Smart plan placed the selected tasks |
+| ![Eisenhower matrix](docs/screenshots/matrix.png) | Eisenhower matrix of the backlog |
+| ![Plan / actual](docs/screenshots/plan-fact.png) | Plan / actual analytics for the week |
 
 ## Try it
 
