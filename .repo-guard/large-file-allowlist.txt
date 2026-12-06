@@ -1,0 +1,1 @@
+# Paths (repo-relative) allowed to exceed 1 MiB. Prefer not adding new entries.

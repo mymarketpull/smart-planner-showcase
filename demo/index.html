@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Planner — Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <p class="brand" data-testid="app-brand">Smart Planner</p>
+      <p class="tagline">Mock demo — drag a backlog task onto a time slot</p>
+    </header>
+
+    <main class="layout">
+      <section class="backlog" aria-label="Backlog">
+        <h2>Backlog</h2>
+        <ul id="backlog-list" data-testid="backlog-list">
+          <li
+            class="task"
+            id="task-prepare-brief"
+            draggable="true"
+            data-testid="task-prepare-brief"
+            data-task-id="prepare-brief"
+            data-title="Prepare client brief"
+            data-duration="60"
+          >
+            <span class="task-title">Prepare client brief</span>
+            <span class="task-meta">60 min</span>
+          </li>
+          <li
+            class="task"
+            id="task-review-funnel"
+            draggable="true"
+            data-testid="task-review-funnel"
+            data-task-id="review-funnel"
+            data-title="Review sales funnel"
+            data-duration="45"
+          >
+            <span class="task-title">Review sales funnel</span>
+            <span class="task-meta">45 min</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="calendar" aria-label="Day slots">
+        <h2>Today</h2>
+        <div class="slots" id="slots">
+          <div
+            class="slot"
+            data-testid="slot-09"
+            data-hour="09:00"
+            data-drop-target="true"
+          >
+            <span class="slot-time">09:00</span>
+            <div class="slot-body" data-role="slot-body"></div>
+          </div>
+          <div
+            class="slot"
+            data-testid="slot-10"
+            data-hour="10:00"
+            data-drop-target="true"
+          >
+            <span class="slot-time">10:00</span>
+            <div class="slot-body" data-role="slot-body"></div>
+          </div>
+          <div
+            class="slot"
+            data-testid="slot-11"
+            data-hour="11:00"
+            data-drop-target="true"
+          >
+            <span class="slot-time">11:00</span>
+            <div class="slot-body" data-role="slot-body"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <p class="status" data-testid="status" aria-live="polite">Ready</p>
+    <script src="./app.js"></script>
+  </body>
+</html>

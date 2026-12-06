@@ -1,0 +1,12 @@
+---
+description: Showcase repository hygiene — scope, privacy, TODOs
+alwaysApply: true
+---
+
+# Showcase hygiene
+
+- This repository is a **public showcase**, not the production Smart Planner app.
+- Do not add production planning-engine code, CRM connectors, authorization flows, deploy configs, or customer identifiers.
+- Prefer explicit **TODO** markers over invented assets (screenshots, Market URLs, videos).
+- Keep READMEs bilingual in spirit: update both `README.md` and `README.ru.md` when changing product copy.
+- After `demo/` or `e2e/` edits, run `npm test`.
