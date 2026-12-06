@@ -1,0 +1,13 @@
+---
+description: Run lightweight quality checks before calling the tree done
+alwaysApply: true
+---
+
+# Quality checks
+
+Before claiming work is finished:
+
+1. `npm test` when UI demo or Playwright specs changed.
+2. `python3 .repo-guard/check_tracked.py` — large files, junk suffixes, BOM.
+3. `python3 .repo-guard/check_relative_md_links.py` — broken relative Markdown links.
+4. Prefer fixing broken links and removing junk files over adding allowlist exceptions.

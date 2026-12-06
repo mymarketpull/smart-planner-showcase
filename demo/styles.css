@@ -1,0 +1,160 @@
+:root {
+  --ink: #1a2b24;
+  --muted: #5a6f66;
+  --paper: #f3f7f4;
+  --panel: #ffffff;
+  --accent: #1e6b4a;
+  --accent-soft: #d8eee3;
+  --slot-line: #c5d5cc;
+  --shadow: 0 10px 30px rgba(26, 43, 36, 0.08);
+  --radius: 14px;
+  font-family: "Segoe UI", "IBM Plex Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, #e7f4ec 0%, transparent 42%),
+    linear-gradient(160deg, #eef5f1, #f7faf8 55%, #e8f0eb);
+}
+
+.topbar {
+  padding: 1.5rem 1.75rem 0.5rem;
+}
+
+.brand {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.tagline {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: 1.25rem;
+  padding: 1rem 1.75rem 2rem;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.backlog,
+.calendar {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.1rem 1.25rem;
+}
+
+h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+#backlog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  cursor: grab;
+  user-select: none;
+}
+
+.task:active {
+  cursor: grabbing;
+}
+
+.task.dragging {
+  opacity: 0.45;
+}
+
+.task-title {
+  font-weight: 600;
+}
+
+.task-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.slots {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 0.75rem;
+  min-height: 72px;
+  padding: 0.65rem;
+  border: 1px dashed var(--slot-line);
+  border-radius: 12px;
+  background: var(--paper);
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.slot.drag-over {
+  border-color: var(--accent);
+  background: #e4f5ec;
+}
+
+.slot-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  padding-top: 0.35rem;
+}
+
+.slot-body {
+  min-height: 48px;
+}
+
+.slot-card {
+  height: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.status {
+  margin: 0 1.75rem 1.5rem;
+  color: var(--muted);
+}

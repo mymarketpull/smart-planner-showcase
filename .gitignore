@@ -1,0 +1,11 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.DS_Store
+*.log
+*.bak
+.env
+.env.*
+!.env.example
