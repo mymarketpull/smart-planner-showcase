@@ -5,7 +5,6 @@
 It turns a portal task backlog into calendar time slots: each task gets a start time and a duration, not only a deadline. An AI-assisted smart plan can propose a layout; you confirm or edit it before anything lands on the calendar (human-in-the-loop, not an autopilot).
 
 Public product surface: [app.marketpull.ru](https://app.marketpull.ru)  
-Bitrix24 Market card: **TODO** — paste the public Market listing URL when available  
 [Русская версия README](README.ru.md)
 
 ## Key features
