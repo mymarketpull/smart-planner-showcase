@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Relative Markdown links outside fenced code blocks must resolve."""
+"""Относительные ссылки в Markdown вне код-блоков. Битая цель — ошибка."""
 from __future__ import annotations
 
 import re
@@ -125,7 +125,7 @@ def main(argv: list[str]) -> int:
         for raw, target in dead_in(root, path):
             errors += 1
             rel = path.relative_to(root).as_posix()
-            print(f"{rel}: missing link target ({raw}) → {target}", file=sys.stderr)
+            print(f"{rel}: нет файла для ссылки ({raw}) → {target}", file=sys.stderr)
     return 1 if errors else 0
 
 

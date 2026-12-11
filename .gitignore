@@ -25,3 +25,33 @@ tmp/
 temp/
 *.tmp
 Thumbs.db
+
+# --- repo-guard ---
+# Базовый набор repo-guard. Строки ниже обязательны во всех репозиториях.
+# Свои правила репозиторий добавляет вне блока, не вместо него.
+*.env
+.env*
+*service-account*.json
+*firebase-config*.json
+*.pem
+*.log
+*.bak
+node_modules
+.next
+playwright-report
+__pycache__
+!.env.example
+*.key
+*.p12
+*.pfx
+*_sa.json
+*-sa.json
+*sa-key*.json
+*sa_key*.json
+google_sa*.json
+# Сырые ответы API: в них Битрикс24 вшивает токен вебхука в ссылки.
+exports/
+*readback*.json
+*-dump.json
+*_dump.json
+# --- end repo-guard ---

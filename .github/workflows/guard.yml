@@ -1,0 +1,65 @@
+name: guard
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: [self-hosted, linux, x64, mp-guard]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: gitleaks
+        run: |
+          set -euo pipefail
+          ver=8.30.1
+          case "$(uname -m)" in
+            x86_64) asset=linux_x64 ;;
+            aarch64|arm64) asset=linux_arm64 ;;
+            *) echo "неизвестная архитектура: $(uname -m)" >&2; exit 2 ;;
+          esac
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${ver}/gitleaks_${ver}_${asset}.tar.gz" \
+            | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks git . --no-banner --redact --config .gitleaks.toml
+
+      - name: lychee
+        run: |
+          set -euo pipefail
+          ver=lychee-v0.24.2
+          case "$(uname -m)" in
+            x86_64) asset=x86_64-unknown-linux-gnu ;;
+            aarch64|arm64) asset=aarch64-unknown-linux-gnu ;;
+            *) echo "неизвестная архитектура: $(uname -m)" >&2; exit 2 ;;
+          esac
+          mkdir -p /tmp/lychee-extract
+          curl -sSfL "https://github.com/lycheeverse/lychee/releases/download/${ver}/lychee-${asset}.tar.gz" \
+            | tar -xz -C /tmp/lychee-extract
+          bin=$(find /tmp/lychee-extract -type f -name lychee -perm -111 | head -n 1)
+          test -n "$bin"
+          "$bin" --offline --no-progress '**/*.md'
+
+      - name: Крупные файлы, журналы и BOM
+        run: python3 .repo-guard/check_tracked.py
+
+      - uses: actions/setup-python@v5
+        if: hashFiles('tools/audit/audit_registry.py', 'tools/sync_templates.py') != ''
+        with:
+          python-version: "3.12"
+
+      - name: Реестр и копии шаблонов
+        if: hashFiles('tools/audit/audit_registry.py', 'tools/sync_templates.py') != ''
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check pyyaml
+          if [ -f tools/audit/audit_registry.py ]; then
+            python tools/audit/audit_registry.py
+          fi
+          if [ -f tools/sync_templates.py ]; then
+            python tools/sync_templates.py --check --dest .
+          fi
