@@ -20,12 +20,21 @@ jobs:
           set -euo pipefail
           ver=8.30.1
           case "$(uname -m)" in
-            x86_64) asset=linux_x64 ;;
-            aarch64|arm64) asset=linux_arm64 ;;
+            x86_64)
+              asset=linux_x64
+              sha256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+              ;;
+            aarch64|arm64)
+              asset=linux_arm64
+              sha256=e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
+              ;;
             *) echo "неизвестная архитектура: $(uname -m)" >&2; exit 2 ;;
           esac
+          archive="/tmp/gitleaks_${ver}_${asset}.tar.gz"
           curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${ver}/gitleaks_${ver}_${asset}.tar.gz" \
-            | tar -xz -C /tmp gitleaks
+            -o "$archive"
+          echo "${sha256}  ${archive}" | sha256sum -c -
+          tar -xz -C /tmp -f "$archive" gitleaks
           /tmp/gitleaks git . --no-banner --redact --config .gitleaks.toml
 
       - name: lychee
@@ -33,13 +42,22 @@ jobs:
           set -euo pipefail
           ver=lychee-v0.24.2
           case "$(uname -m)" in
-            x86_64) asset=x86_64-unknown-linux-gnu ;;
-            aarch64|arm64) asset=aarch64-unknown-linux-gnu ;;
+            x86_64)
+              asset=x86_64-unknown-linux-gnu
+              sha256=1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+              ;;
+            aarch64|arm64)
+              asset=aarch64-unknown-linux-gnu
+              sha256=91a7bd65685da41b90ccb9bc867a3d649a7818042dae04ff405e55a25bddee4c
+              ;;
             *) echo "неизвестная архитектура: $(uname -m)" >&2; exit 2 ;;
           esac
           mkdir -p /tmp/lychee-extract
+          archive="/tmp/lychee-${asset}.tar.gz"
           curl -sSfL "https://github.com/lycheeverse/lychee/releases/download/${ver}/lychee-${asset}.tar.gz" \
-            | tar -xz -C /tmp/lychee-extract
+            -o "$archive"
+          echo "${sha256}  ${archive}" | sha256sum -c -
+          tar -xz -C /tmp/lychee-extract -f "$archive"
           bin=$(find /tmp/lychee-extract -type f -name lychee -perm -111 | head -n 1)
           test -n "$bin"
           "$bin" --offline --no-progress '**/*.md'
