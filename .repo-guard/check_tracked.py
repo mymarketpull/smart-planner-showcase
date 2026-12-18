@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Tracked-file checks: size, *.log/*.bak, BOM."""
+"""Проверка уже отслеживаемых файлов: размер, *.log/*.bak, BOM.
+
+Лимит размера совпадает с pre-commit check-added-large-files --maxkb=1024 (1 МиБ).
+Осознанное исключение — путь в .repo-guard/large-file-allowlist.txt.
+
+BOM: в обычных текстовых суффиксах запрещён; у tools/**/*.ps1 наоборот
+обязателен (Windows PowerShell 5.1 иначе читает UTF-8 как ANSI).
+"""
 from __future__ import annotations
 
 import subprocess
@@ -18,10 +25,6 @@ TEXT_SUFFIXES = {
     ".json",
     ".txt",
     ".sh",
-    ".html",
-    ".css",
-    ".js",
-    ".ts",
 }
 JUNK_SUFFIXES = {".log", ".bak"}
 
@@ -48,6 +51,11 @@ def allowlist(root: Path) -> set[str]:
     return allowed
 
 
+def is_tools_ps1(rel: str) -> bool:
+    norm = rel.replace("\\", "/")
+    return norm.startswith("tools/") and Path(norm).suffix.lower() == ".ps1"
+
+
 def main() -> int:
     root = repo_root()
     allowed = allowlist(root)
@@ -59,15 +67,20 @@ def main() -> int:
         suffix = path.suffix.lower()
         if suffix in JUNK_SUFFIXES:
             errors += 1
-            print(f"forbidden {rel}", file=sys.stderr)
+            print(f"запрещён {rel}", file=sys.stderr)
         head = path.read_bytes()[:3]
-        if suffix in TEXT_SUFFIXES and head.startswith(BOM):
-            errors += 1
-            print(f"BOM {rel}", file=sys.stderr)
+        if is_tools_ps1(rel):
+            if not head.startswith(BOM):
+                errors += 1
+                print(f"нужен UTF-8 BOM: {rel}", file=sys.stderr)
+        elif suffix in TEXT_SUFFIXES:
+            if head.startswith(BOM):
+                errors += 1
+                print(f"BOM {rel}", file=sys.stderr)
         size = path.stat().st_size
         if size > MAX_BYTES and rel not in allowed:
             errors += 1
-            print(f"over 1 MiB ({size} bytes): {rel}", file=sys.stderr)
+            print(f"больше 1 МиБ ({size} байт): {rel}", file=sys.stderr)
     return 1 if errors else 0
 
 

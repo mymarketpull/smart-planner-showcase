@@ -1,0 +1,27 @@
+# repo-guard. Правила gitleaks по умолчанию остаются включены.
+# В allowlist только тестовые заглушки. Значения секретов сюда не писать.
+title = "repo-guard"
+
+[extend]
+useDefault = true
+
+# Вебхук Битрикс24: путь /rest/<id>/<токен>/. Ловит и обычный URL,
+# и экранированный в JSON (\/rest\/1\/<токен>\/).
+[[rules]]
+id = "secret-content-bitrix-rest"
+description = "Вебхук Битрикс24 (токен в пути /rest/<id>/<токен>/)"
+regex = '''(?i)\\?/rest\\?/\d{1,7}\\?/([a-z0-9]{8,40})\\?/'''
+secretGroup = 1
+keywords = ["rest"]
+
+[allowlist]
+description = "Тестовые заглушки аудита и фикстуры"
+paths = [
+  '''(^|/)tools/audit/run_fixture\.py$''',
+  '''(^|/)fixtures/''',
+  '''(^|/)testdata/''',
+]
+regexTarget = "secret"
+regexes = [
+  '''(?i)(example|placeholder|changeme|dummy|fake[-_]?secret|test[-_]?stub)''',
+]

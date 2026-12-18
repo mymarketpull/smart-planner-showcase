@@ -1,18 +1,16 @@
 # repo-guard
 
-Lightweight quality checks adapted for this showcase repository (generic engineering only).
+Копия набора из `templates/repo-guard` репозитория pmc.
+Файл в чужом репозитории не правят: правка идёт в шаблон pmc, затем `tools/sync_templates.py`.
 
-What is checked:
+CI `guard` на self-hosted **`mp-guard`** (analytics .10). Все workflow — только self-hosted, без `ubuntu-latest`. Канон: [`docs/ops/github-actions-self-hosted.md`](../../docs/ops/github-actions-self-hosted.md).
 
-- tracked files larger than 1 MiB (unless listed in `large-file-allowlist.txt`);
-- forbidden `*.log` and `*.bak` among tracked files;
-- UTF-8 BOM in common text suffixes (must be absent);
-- relative Markdown links that point at missing files.
+Что проверяется:
 
-## Commands
+- gitleaks (история git и pre-commit);
+- файлы больше 1 МиБ;
+- запрет `*.log` и `*.bak`;
+- BOM в текстовых файлах (запрет); у `tools/**/*.ps1` наоборот BOM обязателен (PS 5.1);
+- относительные ссылки в Markdown (pre-commit и lychee `--offline` в CI).
 
-```bash
-python3 .repo-guard/check_tracked.py
-python3 .repo-guard/check_relative_md_links.py
-python3 .repo-guard/forbid_junk.py path/to/file.log   # used as a pre-commit style filter
-```
+Исключение по размеру для уже лежащего в git файла — строка пути в `.repo-guard/large-file-allowlist.txt`. Новые большие файлы туда не добавлять без причины в комментарии.

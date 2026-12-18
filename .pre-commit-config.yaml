@@ -1,0 +1,29 @@
+# repo-guard. Канон в pmc: templates/repo-guard.
+# Копию в репозитории не правят вручную — её обновляет tools/sync_templates.py.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: fix-byte-order-marker
+        # BOM в *.ps1 нужен PowerShell 5.1, чтобы не сломать кириллицу.
+        exclude: \.ps1$
+
+  - repo: local
+    hooks:
+      - id: forbid-log-bak
+        name: Запрет файлов *.log и *.bak
+        entry: python .repo-guard/forbid_junk.py
+        language: python
+        types: [file]
+      - id: relative-md-links
+        name: Относительные ссылки в Markdown
+        entry: python .repo-guard/check_relative_md_links.py
+        language: python
+        types: [markdown]

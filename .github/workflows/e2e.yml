@@ -7,7 +7,7 @@ on:
 
 jobs:
   playwright:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, mp-guard]
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -22,8 +22,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Без --with-deps: на mp-guard нет passwordless sudo (apt deps).
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Run Playwright tests
         run: npm test
