@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   guard:
-    runs-on: [self-hosted, linux, x64, mp-guard]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
